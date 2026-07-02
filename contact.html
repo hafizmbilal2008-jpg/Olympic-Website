@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="Description" content="Enter your description here" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Title</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid text-center d-flex nav">
+            <li class="oli">
+                <img class="Logo" src="Assists/Images/Logo/Logo.svg" alt="">
+                <a class="navbar-brand text-light" href="#"><b>Olympic</b></a>
+            </li>
+            <li class="Olympic nav-page nav-item">
+                <a class="nav-link active text-light" aria-current="page" href="index.html"><b>Home</b></a>
+                <a class="nav-link active text-light" aria-current="page" href="gallery.html"><b>Gallery</b></a>
+                <a class="nav-link active text-light" aria-current="page" href="faqs.html"><b>FAQs</b></a>
+                <a class="nav-link active text-light" aria-current="page" href="contact.html"><b>Contact</b></a>
+                <a class="nav-link active text-light" aria-current="page" href="about.html"><b>About</b></a>
+            </li>
+            <div class="olympic nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-light" href="#" id="navbarDropdown" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <b>All Programs</b>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="games.html"><b>Games</b></a></li>
+                    <li><a class="dropdown-item" href="athletes.html"><b>Athletes</b></a></li>
+                    <li><a class="dropdown-item" href="statistics.html"><b>Statistics</b></a></li>
+                    <li><a class="dropdown-item" href="events.html"><strong>Events</strong></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-5">
+        <h1 class="text-center mb-4">Contact Us</h1>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="shadow-lg p-4 lol">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label><br>
+                            <input type="text" class="p-1" placeholder="Enter your name" style="width: 497px;"
+                                pattern="[A-Za-z ]{3,30}" title="Only alphabets allowed, 3 to 30 characters."
+                                required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="p-1" placeholder="Enter your email" style="width: 497px;"
+                                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Enter a valid email address."
+                                required/>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="p-1" rows="4" placeholder="Enter your message" style="width: 497px;"
+                                pattern=".{10,}" title="Message must be at least 10 characters." required></textarea>
+                        </div>
+
+                        <button class="btn btn-primary w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <hr class="my-5" />
+        <h1 class="text-center">Our Location</h1>
+        <div id="map" class="shadow-lg">
+        <iframe 
+            id="mapFrame"
+            width="100%" 
+            height="400" 
+            style="border:0" 
+            loading="lazy" 
+            allowfullscreen
+        ></iframe>
+    </div>
+    
+    <script>
+        const mapFrame = document.getElementById("mapFrame");
+        let lat = 24.8607;
+        let lng = 67.0011;
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    lat = position.coords.latitude;
+                    lng = position.coords.longitude;
+                    loadMap(lat, lng);
+                },
+                function(error) {
+                    loadMap(lat, lng);
+                }
+            );
+        } else {
+            loadMap(lat, lng);
+        }
+
+        function loadMap(lat, lng) {
+            const src = `https://www.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+            mapFrame.src = src;
+        }
+    </script>
+        <hr class="my-5" />
+        <div class="lol1 text-center shadow-lg">
+            <h3 class="p-4">Site Structure Overview</h3>
+            <a class="btn btn-primary mb-5 bts" href="index.html">Home</a>
+            <div class="lol2 d-flex text-center">
+                <a class="m-3 btn btn-light bts" href="about.html">About</a>
+                <a class="m-3 btn btn-light bts" href="games.html">Sports</a>
+                <a class="m-3 btn btn-light bts" href="athletes.html">Atheletes</a>
+                <a class="m-3 btn btn-light bts" href="gallery.html">Gallery</a>
+                <a class="m-3 btn btn-light bts" href="events.html">News</a>
+                <a class="m-3 btn btn-light bts" href="faqs.html">FAQs</a>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-col company-info">
+                    <div class="footer-logo">
+                        <span><img class="logo-icon" src="Assists/Images/Logo/Logo.svg" alt=""></span>
+                        <h3 class="text-warning">OLYMPICS</h3>
+                    </div>
+                    <p>The world's greatest celebration of sport, unity, and human achievement.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="text-warning">Quick Links</h4>
+                    <ul>
+                        <li><a href="Home.html">Home</a></li>
+                        <li><a href="About.html">About Us</a></li>
+                        <li><a href="Games.html">Sports</a></li>
+                        <li><a href="Athletes.html">Atheletes</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="text-warning">Resources</h4>
+                    <ul>
+                        <li><a href="Gallery.html">Gallery</a><br></li>
+                        <li><a href="Events.html">News</a><br></li>
+                        <li><a href="FAQs.html">FAQs</a><br></li>
+                        <li><a href="Contact.html">Contact</a><br></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col contact-info">
+                    <h4 class="text-warning">Follow The Games</h4>
+                    <p>Stay updated with the latest Olympic news and events.</p>
+                </div>
+            </div>
+            <!-- <hr> -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Olympics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+
+</html>
